@@ -28,6 +28,9 @@ vim.keymap.set("n", "<C-Right>", "w", { noremap = true })
 -- VSCode-style rename
 vim.keymap.set({ "n", "i" }, "<F2>", vim.lsp.buf.rename, { desc = "Rename" })
 
+-- Find all references to the symbol under the cursor
+vim.keymap.set("n", "<F12>", "<leader>gr", { remap = true, desc = "References" })
+
 -- Select all
 vim.keymap.set("n", "<C-a>", "ggVG", { noremap = true, desc = "Select All" })
 
