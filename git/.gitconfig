@@ -1,16 +1,14 @@
 [user]
 	email = dfajmon@redhat.com
 	name = Daniel Fajmon
-	signingKey = ""
 [core]
 	editor = nvim
 	sshCommand = ssh -i ~/.ssh/id_ed25519
 	excludesfile = ~/.gitignore_global
+	hooksPath = ~/.dotfiles/git/hooks
 [gpg]
 	program = gpg
-	format = openpgp
 [commit]
-	gpgSign = false
 	verbose = true
 [tag]
 	forceSignAnnotated = false
@@ -67,7 +65,7 @@
 	tree = log --all --graph --pretty=format:'%Cgreen%ad%Creset %C(auto)%h%d %C(bold black)[%aN]%Creset %s' --date=format-local:'%Y-%m-%d %H:%M'
 	sync = "!f() { git checkout $(git remote show origin | grep 'HEAD branch' | awk '{print $3}') && git fetch upstream && git pull upstream $(git remote show upstream | grep 'HEAD branch' | awk '{print $3}') && git push; }; f"
 	del = !"git branch -D $1 && git push origin --delete $1; git fetch --all --prune"
-	c = commit -am
+	c = commit -asm
 	fpush = push --force
 	cp = cherry-pick
 	cherrypick = cherry-pick

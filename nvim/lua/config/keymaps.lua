@@ -25,14 +25,14 @@ vim.keymap.set("i", "<C-Right>", "<C-o>w", { noremap = true })
 vim.keymap.set("n", "<C-Left>", "b", { noremap = true })
 vim.keymap.set("n", "<C-Right>", "w", { noremap = true })
 
--- Fallback: raw escape sequences sent by some terminals (e.g. Debian 13 / xterm)
-vim.keymap.set("i", "<Esc>OD", "<C-o>b", { noremap = true, silent = true })
-vim.keymap.set("i", "<Esc>OC", "<C-o>w", { noremap = true, silent = true })
-vim.keymap.set("n", "<Esc>OD", "b", { noremap = true, silent = true })
-vim.keymap.set("n", "<Esc>OC", "w", { noremap = true, silent = true })
-
 -- VSCode-style rename
 vim.keymap.set({ "n", "i" }, "<F2>", vim.lsp.buf.rename, { desc = "Rename" })
 
 -- Select all
 vim.keymap.set("n", "<C-a>", "ggVG", { noremap = true, desc = "Select All" })
+
+-- Indent / dedent like VSCode (whole line, any cursor pos)
+vim.keymap.set("n", "<Tab>", ">>", { desc = "Indent line" })
+vim.keymap.set("n", "<S-Tab>", "<<", { desc = "Dedent line" })
+vim.keymap.set("v", "<Tab>", ">gv", { desc = "Indent selection" })
+vim.keymap.set("v", "<S-Tab>", "<gv", { desc = "Dedent selection" })
