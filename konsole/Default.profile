@@ -1,7 +1,7 @@
 [Appearance]
 AntiAliasFonts=true
 BoldIntense=true
-ColorScheme=Solumath
+ColorScheme=SolumathDracula
 EmojiFont=Noto Sans,-1,10,255,5,2,0,0,0,0,0
 Font=MesloLGS NF,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 TabColor=27,30,32,0
