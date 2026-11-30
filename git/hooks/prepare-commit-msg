@@ -1,0 +1,3 @@
+#!/bin/sh
+SOB="Signed-off-by: $(git config user.name) <$(git config user.email)>"
+grep -qs "^$SOB" "$1" || printf "\n%s\n" "$SOB" >> "$1"

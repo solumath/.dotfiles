@@ -1,5 +1,10 @@
 [user]
 	email = dfajmon@redhat.com
 	name = Daniel Fajmon
+	signingkey = ~/.ssh/id_ed25519
 [core]
-	sshCommand = ssh -i ~/.ssh/id_ed25519
+	sshCommand = ssh -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true

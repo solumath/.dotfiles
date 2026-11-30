@@ -1,9 +1,7 @@
 [user]
-	email = dfajmon@redhat.com
-	name = Daniel Fajmon
+	useConfigOnly = true
 [core]
 	editor = nvim
-	sshCommand = ssh -i ~/.ssh/id_ed25519
 	excludesfile = ~/.gitignore_global
 	hooksPath = ~/.dotfiles/git/hooks
 [gpg]
@@ -44,11 +42,13 @@
 	pushDefault = origin
 [gpg "ssh"]
 	program = ssh-keygen
-	allowedSignersFile = ""
 [credential "https://github.com"]
 	helper = !/usr/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = !/usr/bin/gh auth git-credential
+# Per-machine default profile, written by install.sh
+[include]
+	path = ~/.gitconfig_local
 [includeIf "gitdir:~/solumath/"]
     path = ~/.dotfiles/git/.gitconfig_solumath
 [includeIf "gitdir:~/.dotfiles/"]
@@ -63,14 +63,12 @@
 	dif = diff
 	# <date> <sha1> (<ref names>) <author> <title>
 	tree = log --all --graph --pretty=format:'%Cgreen%ad%Creset %C(auto)%h%d %C(bold black)[%aN]%Creset %s' --date=format-local:'%Y-%m-%d %H:%M'
-	sync = "!f() { git checkout $(git remote show origin | grep 'HEAD branch' | awk '{print $3}') && git fetch upstream && git pull upstream $(git remote show upstream | grep 'HEAD branch' | awk '{print $3}') && git push; }; f"
-	del = !"git branch -D $1 && git push origin --delete $1; git fetch --all --prune"
+	sync = "!f() { git fetch upstream && git remote set-head upstream -a >/dev/null && b=$(git symbolic-ref --short refs/remotes/upstream/HEAD) && b=${b#upstream/} && git checkout \"$b\" && git merge --ff-only \"upstream/$b\" && git push origin \"$b\"; }; f"
+	del = "!f() { git branch -D \"$1\" && git push origin --delete \"$1\"; git fetch --all --prune; }; f"
 	c = commit -asm
-	fpush = push --force
+	fpush = push --force-with-lease
 	cp = cherry-pick
 	cherrypick = cherry-pick
 	amend = commit --amend --all --no-edit
-	sreset = !"git reset --soft $3"
-	hreset = !"git reset --hard $3"
-[coderabbit]
-	machineId = cli/0d0de904bc0240c3aee73ae915446a50
+	sreset = reset --soft
+	hreset = reset --hard
