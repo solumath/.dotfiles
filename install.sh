@@ -30,6 +30,12 @@ fi
 if ! command -v mise >/dev/null 2>&1; then
   curl https://mise.run | sh
 fi
+MISE="$(command -v mise || echo "$HOME/.local/bin/mise")"
+
+# Node.js, needed by copilot.lua in nvim
+if ! command -v node >/dev/null 2>&1; then
+  "$MISE" use -g node@latest
+fi
 
 # Clone or update dotfiles
 if [ -d "$DOTFILES/.git" ]; then
