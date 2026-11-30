@@ -32,10 +32,12 @@ if ! command -v mise >/dev/null 2>&1; then
 fi
 MISE="$(command -v mise || echo "$HOME/.local/bin/mise")"
 
-# Node.js, needed by copilot.lua in nvim
-if ! command -v node >/dev/null 2>&1; then
-  "$MISE" use -g node@latest
-fi
+# Node.js (copilot.lua) and Go (Mason builds gopls & co. with it) for nvim
+for tool in node go; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    "$MISE" use -g "$tool@latest"
+  fi
+done
 
 # Clone or update dotfiles
 if [ -d "$DOTFILES/.git" ]; then
