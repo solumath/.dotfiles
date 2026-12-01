@@ -5,7 +5,7 @@ return {
     lazy = false,
     init = function()
       vim.g.neominimap = {
-        auto_enable = true,
+        auto_enable = false,
         layout = "float",
         float = {
           minimap_width = 20,
