@@ -40,7 +40,21 @@ alias k="kubectl"
 alias config_update="git -C $DOTFILES pull --recurse-submodules && git -C $DOTFILES submodule update --init --recursive && exec zsh"
 alias config_push="git -C $DOTFILES add . && git -C $DOTFILES commit -m 'Update dotfiles' && git -C $DOTFILES push"
 alias d="docker"
-alias dp='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.CreatedAt}}\t{{.Status}}" | column -t -s $'\''\t'\'''
+function dp() {
+  if (( $# == 1 )) && [[ $1 == --help || $1 == -h ]]; then
+    docker ps "$@"
+    return
+  fi
+
+  setopt local_options pipefail
+  docker ps "$@" --format '{{.Label "com.docker.compose.project"}}\t{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.CreatedAt}}\t{{.Status}}' \
+    | sort -t $'\t' -k1,1 -k3,3 \
+    | awk -F '\t' 'BEGIN { OFS="\t"; print "CONTAINER ID", "NAMES", "IMAGE", "CREATED AT", "STATUS" }
+      !seen || $1 != stack { stack=$1; seen=1; label=stack == "" ? "standalone" : stack; print "├── " label, "", "", "", "" }
+      { print "│ " $2, $3, $4, $5, $6 }' \
+    | column -t -s $'\t' \
+    | awk '/^├── / { if (seen++) print "" } { print }'
+}
 alias dc="docker compose"
 alias dcrebuild="docker compose down && docker compose up --build -d"
 alias dclogs="docker compose logs -ft"
